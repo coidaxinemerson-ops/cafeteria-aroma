@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafeteria Aroma</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background-color: #f5efe6; color: #3b2a1e; }
+    header { background-color: #6f4e37; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; }
+    .search input { padding: 8px; border-radius: 5px; border: none; width: 200px; }
+    .search button { padding: 8px 12px; border: none; border-radius: 5px; background-color: #3b2a1e; color: white; cursor: pointer; }
+    .cart { background-color: white; color: #3b2a1e; padding: 8px 12px; border-radius: 20px; font-weight: bold; }
+    .cardapio { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 20px; padding: 30px; }
+    .item { background-color: white; border-radius: 8px; padding: 20px; width: 220px; text-align: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+    .item img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
+    .item h2 { font-size: 20px; margin-top: 10px; }
+    .add { background-color: #6f4e37; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+    footer { background-color: #3b2a1e; color: white; display: flex; justify-content: space-between; padding: 15px 30px; flex-wrap: wrap; gap: 10px; }
+    #carrinho-app { position: fixed; right: 20px; bottom: 20px; background: white; color: black; padding: 15px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.3); width: 230px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cafeteria Aroma</h1>
+    <div class="search">
+      <input type="text" id="busca" placeholder="Buscar...">
+      <button onclick="buscar()">Buscar</button>
+    </div>
+    <div class="cart">Carrinho <span id="total-carrinho">0</span> | <span id="valor-carrinho">R$ 0,00</span></div>
+  </header>
+  <main class="cardapio">
+    <div class="item" data-nome="espresso">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Espresso">
+      <h2>Espresso</h2>
+      <p>Café forte e intenso, servido em xícara pequena.</p>
+      <p><strong>R$ 6,00</strong></p>
+      <button class="add" onclick="adicionar(6, 'Espresso')">Adicionar</button>
+    </div>
+    <div class="item" data-nome="cappuccino">
+      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400" alt="Cappuccino">
+      <h2>Cappuccino</h2>
+      <p>Espresso com leite vaporizado e espuma cremosa.</p>
+      <p><strong>R$ 9,00</strong></p>
+      <button class="add" onclick="adicionar(9, 'Cappuccino')">Adicionar</button>
+    </div>
+    <div class="item" data-nome="mocha">
+      <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400" alt="Mocha">
+      <h2>Mocha</h2>
+      <p>Espresso com chocolate e leite.</p>
+      <p><strong>R$ 11,00</strong></p>
+      <button class="add" onclick="adicionar(11, 'Mocha')">Adicionar</button>
+    </div>
+    <div class="item" data-nome="pao de queijo">
+      <img src="https://www.piesandtacos.com/wp-content/uploads/2025/06/pao-de-queijo-5-scaled.jpg" alt="Pao de queijo">
+      <h2>Pão de queijo</h2>
+      <p>Pão de queijo quentinho, feito na hora.</p>
+      <p><strong>R$ 5,00</strong></p>
+      <button class="add" onclick="adicionar(5, 'Pao de queijo')">Adicionar</button>
+    </div>
+  </main>
+  <p id="sem-resultado" style="display:none; text-align:center;">Nenhum produto encontrado.</p>
+  <div id="carrinho-app">
+    <b>Seu Pedido</b>
+    <p id="lista-pedido">Nenhum item ainda</p>
+    <p><b>Total: <span id="valor-carrinho-2">R$ 0,00</span></b></p>
+    <button onclick="finalizar()" style="width:100%; padding:10px; background:#6f4e37; color:white; border:none; border-radius:5px;">Finalizar Pedido</button>
+  </div>
+  <footer>
+    <span>Rua das Flores, 123 - Centro</span>
+    <span>Contato: (62) 99999-9999</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
