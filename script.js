@@ -1,5 +1,5 @@
 let lista = [];
-let total = 1;
+let total = 0;
 
 function adicionar(preco, nome) {
   lista.push(nome);
